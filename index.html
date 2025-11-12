@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mini Shop</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg,#111827,#0f172a);
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  .container {
+    width: 100%;
+    max-width: 1100px;
+  }
+  h1 { text-align:center; margin-bottom:30px; font-size:28px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+    gap: 20px;
+  }
+  .product {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .product:hover { transform: translateY(-6px); }
+  .product img {
+    width: 100%;
+    border-radius: 10px;
+    height: 200px;
+    object-fit: cover;
+  }
+  .title { margin: 10px 0 4px; font-weight: 600; }
+  .price { color: #00c8a0; font-weight: bold; }
+
+  /* Modal */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  .modal {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    padding: 20px;
+    width: min(90%,700px);
+    color: #fff;
+    position: relative;
+  }
+  .modal img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    height: 300px;
+    object-fit: cover;
+  }
+  .close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+  }
+  .btn {
+    display:inline-block;
+    background:#00c8a0;
+    border:none;
+    color:#021;
+    padding:10px 16px;
+    border-radius:8px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Cloth Boutique</h1>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <button class="close" id="close">&times;</button>
+    <img id="mImg" alt="">
+    <h2 id="mTitle"></h2>
+    <p id="mDesc"></p>
+    <div id="mPrice" class="price"></div>
+    <button class="btn" onclick="alert('Added to cart!')">Add to Cart</button>
+  </div>
+</div>
+
+<script>
+const products=[
+  {id:1,title:"White Cotton T-shirt",price:"₹799",img:"https://cdn.fcglcdn.com/brainbees/images/products/583x720/12042131a.webp",desc:"Soft breathable cotton t-shirt perfect for everyday wear."},
+  {id:2,title:"Denim Jacket",price:"₹1999",img:"https://cdn.fcglcdn.com/brainbees/images/products/583x720/20352506a.webp",desc:"Classic blue denim jacket, timeless and durable."},
+  {id:3,title:"Casual Hoodie",price:"₹1499",img:"https://i5.walmartimages.com/asr/da47677a-07e1-487d-8ee5-4f6ad3bb1053.7d88ff83ab8aa1a2c1b92b70b30a2675.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF",desc:"Comfortable hoodie with a relaxed fit, ideal for cool days."},
+  {id:4,title:"Formal Shirt",price:"₹999",img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",desc:"Elegant shirt suitable for office or formal occasions."},
+];
+
+const grid=document.getElementById('grid');
+products.forEach(p=>{
+  const el=document.createElement('div');
+  el.className='product';
+  el.innerHTML=`<img src="${p.img}" alt=""><div class="title">${p.title}</div><div class="price">${p.price}</div>`;
+  el.onclick=()=>openModal(p);
+  grid.appendChild(el);
+});
+
+const overlay=document.getElementById('overlay');
+const closeBtn=document.getElementById('close');
+const mImg=document.getElementById('mImg');
+const mTitle=document.getElementById('mTitle');
+const mDesc=document.getElementById('mDesc');
+const mPrice=document.getElementById('mPrice');
+
+function openModal(p){
+  mImg.src=p.img;
+  mTitle.textContent=p.title;
+  mDesc.textContent=p.desc;
+  mPrice.textContent=p.price;
+  overlay.style.display='flex';
+}
+closeBtn.onclick=()=>overlay.style.display='none';
+overlay.onclick=(e)=>{if(e.target===overlay)overlay.style.display='none';};
+</script>
+</body>
+</html>
